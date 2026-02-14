@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Krishna 🌹</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: radial-gradient(circle at top, #ff9a9e, #ff758c, #ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    text-align:center;
+    background:rgba(255,255,255,0.15);
+    padding:50px;
+    border-radius:30px;
+    backdrop-filter:blur(20px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    max-width:420px;
+    z-index:10;
+}
+
+h1{
+    color:white;
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+#name{
+    font-size:34px;
+    font-weight:bold;
+    color:white;
+    margin-bottom:15px;
+}
+
+p{
+    color:white;
+    font-size:18px;
+}
+
+button{
+    padding:14px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    position:absolute;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:#ff1744;
+    color:white;
+    left:30%;
+    top:78%;
+    box-shadow:0 0 20px #ff1744;
+}
+
+#yesBtn:hover{
+    transform:scale(1.1);
+}
+
+#noBtn{
+    background:#333;
+    color:white;
+    left:60%;
+    top:78%;
+}
+
+.rose{
+    position:absolute;
+    font-size:22px;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float{
+    0%{ transform: translateY(100vh); opacity:1;}
+    100%{ transform: translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8e4d44d94.mp3?filename=romantic-ambient-11074.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <div id="name">Krishna Malani 🌹</div>
+    <h1>Will You Be My Valentine?</h1>
+    <p>You make ordinary days feel special ✨</p>
+</div>
+
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 😅</button>
+
+<script>
+
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const music=document.getElementById("bgMusic");
+
+let musicStarted=false;
+
+// Start music on first interaction
+document.addEventListener("click",()=>{
+    if(!musicStarted){
+        music.play();
+        musicStarted=true;
+    }
+});
+
+// NO button moves on click attempt only
+noBtn.addEventListener("click", function(e){
+    e.preventDefault();
+
+    const maxX = window.innerWidth - 120;
+    const maxY = window.innerHeight - 60;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+});
+
+// YES button action
+yesBtn.addEventListener("click", function(){
+    document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;font-family:sans-serif;text-align:center;flex-direction:column;">
+        <h1 style="font-size:36px;">She Said YES 🌹💖</h1>
+        <p style="font-size:20px;margin-top:10px;">Best decision ever 😌</p>
+    </div>`;
+});
+
+// Floating roses
+function createRose(){
+    const rose=document.createElement("div");
+    rose.classList.add("rose");
+    rose.textContent="🌹";
+    rose.style.left=Math.random()*100+"vw";
+    rose.style.animationDuration=(Math.random()*4+6)+"s";
+    document.body.appendChild(rose);
+    setTimeout(()=>rose.remove(),8000);
+}
+setInterval(createRose,600);
+
+</script>
+
+</body>
+</html>
